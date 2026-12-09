@@ -1,8 +1,10 @@
 let isUpdating = false;
 
+const EXCERPT_SELECTOR = '.dataforms-layouts-regular__field textarea[placeholder="(no excerpt)"]';
+
 // Destructure settings with safe fallbacks
 function updateExcerptCount() {
-    const excerptField = document.querySelector('.editor-post-excerpt textarea');
+    const excerptField = document.querySelector(EXCERPT_SELECTOR);
     if (!excerptField || isUpdating) return;
 
     isUpdating = true;
@@ -12,7 +14,7 @@ function updateExcerptCount() {
         counter = document.createElement('div');
         counter.id = 'custom-excerpt-counter';
         counter.style = 'text-align: right; font-size: 12px; font-weight: bold; margin-top: 5px;';
-        excerptField.parentNode.insertBefore(counter, excerptField.nextSibling);
+        excerptField.parentNode.parentNode.insertBefore(counter, excerptField.parentNode.nextSibling);
     }
 
     const text = excerptField.value.trim();
@@ -46,7 +48,7 @@ observer.observe(document.body, { childList: true, subtree: true });
 
 // Input listener for live typing
 document.addEventListener('input', (e) => {
-    if (e.target.matches('.editor-post-excerpt textarea')) {
+    if (e.target.matches(EXCERPT_SELECTOR)) {
         updateExcerptCount();
     }
 });
