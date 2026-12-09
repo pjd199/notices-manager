@@ -37,9 +37,9 @@ class UnwrapBlockquoteFilter extends \HTMLPurifier_Filter
     public function postFilter($html, $config, $context)
     {
         // Remove opening blockquote tags (with any attributes)
-        $html = preg_replace('/<blockquote[^>]*>/i', '', $html);
+        $html = preg_replace('/<blockquote[^>]*>/i', '<em>', $html);
         // Remove closing blockquote tags
-        $html = preg_replace('/<\/blockquote>/i', '', $html);
+        $html = preg_replace('/<\/blockquote>/i', '</em>', $html);
         return $html;
     }
 }
